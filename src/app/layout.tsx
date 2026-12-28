@@ -1,57 +1,24 @@
-import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
-import { Providers } from "@/components/Providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import StickyMobileBar from "@/components/StickyMobileBar";
 import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
+import { localBusinessJsonLd, siteMetadata } from "@/lib/seo";
 
 const inter = Inter({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-inter",
+  display: "swap",
 });
 
-const playfair = Playfair_Display({
+const manrope = Manrope({
   subsets: ["latin", "latin-ext"],
-  weight: ["600", "700"],
-  variable: "--font-playfair",
+  variable: "--font-manrope",
+  display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: "PestGuardPro — Professional dezinfeksiya xizmatlari",
-    template: "%s | PestGuardPro",
-  },
-  description:
-    "Uylar va korxonalar uchun professional dezinfeksiya xizmatlari. Pashsha, chivin, kemiruvchi, chayon va boshqa zararkunandalarga qarshi kurash. 5+ yillik tajriba, 24/7 xizmat.",
-  keywords: [
-    "dezinfeksiya",
-    "dezinseksiya",
-    "zararkunandalarga qarshi kurash",
-    "pashsha",
-    "chivin",
-    "kemiruvchi",
-    "chayon",
-    "qandala",
-  ],
-  authors: [{ name: "PestGuardPro" }],
-  openGraph: {
-    title: "PestGuardPro — Zararkunandalarga qarshi xizmatlar",
-    description:
-      "Professional dezinfeksiya va zararkunandalarga qarshi xizmatlar. 5+ yillik tajriba, 24/7 tezkor yordam.",
-    locale: "uz_UZ",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "PestGuardPro — Zararkunandalarga qarshi xizmatlar",
-  },
-  icons: {
-    icon: "/favicon.ico",
-  },
-};
+export const metadata = siteMetadata;
 
 export default function RootLayout({
   children,
@@ -59,21 +26,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="uz"
-      suppressHydrationWarning
-      className={`${inter.variable} ${playfair.variable}`}
-    >
+    <html lang="uz" className={`${inter.variable} ${manrope.variable}`}>
       <body className="font-sans antialiased">
-        <Providers>
-          <div className="min-h-screen bg-background">
-            <Navbar />
-            {children}
-            <Footer />
-          </div>
-          <Toaster />
-          <Sonner />
-        </Providers>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        />
+        <div className="min-h-screen bg-background">
+          <Navbar />
+          {children}
+          <Footer />
+          <StickyMobileBar />
+        </div>
+        <Toaster />
       </body>
     </html>
   );

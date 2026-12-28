@@ -1,7 +1,6 @@
 export interface Pest {
   id: string;
   name: string;
-  icon: string;
   shortDescription: string;
   fullDescription: string;
   dangers: string[];
@@ -14,7 +13,6 @@ export const pests: Pest[] = [
   {
     id: "flies",
     name: "Pashshalar",
-    icon: "🪰",
     shortDescription: "Oddiy uy pashshalari ich terlama va vabo kabi 100 dan ortiq kasallikni tarqatishi mumkin.",
     fullDescription: "Uy pashshalari uylar va korxonalarda eng ko‘p uchraydigan hasharotlardan biridir. Ular tez ko‘payadi va oziq-ovqat hamda yuzalarni xavfli kasallik qo‘zg‘atuvchilari bilan ifloslantirishi mumkin.",
     dangers: [
@@ -40,7 +38,6 @@ export const pests: Pest[] = [
   {
     id: "mosquitoes",
     name: "Chivinlar",
-    icon: "🦟",
     shortDescription: "Chivinlar bezgak, denge isitmasi va boshqa xavfli kasalliklarni tarqatadi.",
     fullDescription: "Chivinlar dunyodagi eng xavfli hasharotlar qatoriga kiradi. Ular har yili millionlab odamlarga ta’sir qiladigan kasalliklarni tarqatadi. Turg‘un suvda ko‘payadi va asosan tong hamda oqshomda faol bo‘ladi.",
     dangers: [
@@ -61,12 +58,11 @@ export const pests: Pest[] = [
       "Deraza va eshiklarga to‘r o‘rnating",
       "Tasdiqlangan chivin qaytaruvchi vositalardan foydalaning"
     ],
-    treatment: "Chivinlarni hayotining barcha bosqichlarida yo‘qotish uchun EPA tasdiqlagan lichinka va yetuk chivinlarga qarshi vositalardan foydalanamiz, shuningdek ularning yashash sharoitlarini o‘zgartirish bo‘yicha tavsiyalar beramiz."
+    treatment: "Chivinlarni hayotining barcha bosqichlarida yo‘qotish uchun maxsus lichinka va yetuk chivinlarga qarshi vositalardan foydalanamiz, shuningdek ularning yashash sharoitlarini o‘zgartirish bo‘yicha tavsiyalar beramiz."
   },
   {
     id: "mice",
     name: "Sichqon va kalamushlar",
-    icon: "🐭",
     shortDescription: "Kemiruvchilar mulkka zarar yetkazadi va xavfli kasalliklarni tarqatadi.",
     fullDescription: "Sichqon va kalamushlar devorlar, elektr simlari va oziq-ovqat qadoqlarini kemiradigan zararkunandalardir. Ular tez ko‘payadi va nazorat qilinmasa katta to‘dalarni hosil qilishi mumkin.",
     dangers: [
@@ -92,7 +88,6 @@ export const pests: Pest[] = [
   {
     id: "scorpions",
     name: "Chayonlar",
-    icon: "🦂",
     shortDescription: "Chayon chaqishi juda og‘riqli bo‘lib, bolalar uchun xavfli bo‘lishi mumkin.",
     fullDescription: "Chayonlar tunda faol bo‘ladigan o‘rgimchaksimonlar bo‘lib, kunduzi qorong‘i va salqin joylarda yashirinadi. Turiga qarab ularning chaqishi yengil og‘riqdan hayot uchun xavfli holatgacha olib kelishi mumkin.",
     dangers: [
@@ -118,7 +113,6 @@ export const pests: Pest[] = [
   {
     id: "cockroaches",
     name: "Suvaraklar",
-    icon: "🪳",
     shortDescription: "Suvaraklar allergiyani qo‘zg‘atadi va uyingiz bo‘ylab bakteriyalarni tarqatadi.",
     fullDescription: "Suvaraklar issiq va nam muhitda yashaydigan chidamli zararkunandalardir. Ular tunda faol bo‘ladi va juda kam resurs bilan ham yashay oladi, shu sababli ularni yo‘qotish qiyin.",
     dangers: [
@@ -144,7 +138,6 @@ export const pests: Pest[] = [
   {
     id: "bedbugs",
     name: "Qandalalar",
-    icon: "🛏️",
     shortDescription: "Qandalalarning qichishadigan va og‘riqli chaqishi uyqusiz tunlarga sabab bo‘ladi.",
     fullDescription: "Qandalalar inson qoni bilan, odatda tunda oziqlanadigan mayda va yassi hasharotlardir. Ular yuk va kiyim orqali bir joydan boshqasiga oson tarqaladi.",
     dangers: [
@@ -170,7 +163,6 @@ export const pests: Pest[] = [
   {
     id: "ants",
     name: "Chumolilar",
-    icon: "🐜",
     shortDescription: "Chumoli koloniyalarida millionlab hasharotlar bo‘lishi mumkin va ular hududingizga tez tarqaladi.",
     fullDescription: "Chumolilar katta koloniyalar hosil qiladigan ijtimoiy hasharotlardir. Ayrim turlari faqat noqulaylik tug‘dirsa, yog‘och kemiruvchi chumolilar bino tuzilmalariga jiddiy zarar yetkazishi mumkin.",
     dangers: [
@@ -196,7 +188,6 @@ export const pests: Pest[] = [
   {
     id: "termites",
     name: "Termitlar",
-    icon: "🏠",
     shortDescription: "Termitlar dunyo bo‘ylab har yili milliardlab mablag‘ga teng mulkiy zarar yetkazadi.",
     fullDescription: "Termitlar yog‘ochni yemiradigan hasharotlar bo‘lib, binolarning mustahkamligiga sezdirmasdan zarar yetkazishi mumkin. Ular kecha-yu kunduz faol bo‘ladi va aniqlanmasidan oldin katta zarar yetkazishi mumkin.",
     dangers: [
