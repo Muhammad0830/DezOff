@@ -1,182 +1,275 @@
 "use client";
 
 import { useState } from "react";
+import { Phone, Send, MapPin, Clock, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { siteConfig } from "@/data/site";
+import { LEAD_LIMITS, normalizeUzbekPhone } from "@/lib/lead-validation";
 
 const ContactSection = () => {
   const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: "",
-    email: "",
     phone: "",
     message: "",
+    honeypot: "",
   });
+  const [phoneError, setPhoneError] = useState<string | null>(null);
+  const [nameError, setNameError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (name === "phone" && phoneError) setPhoneError(null);
+    if (name === "name" && nameError) setNameError(null);
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    const trimmedName = formData.name.trim();
+    if (trimmedName.length < 2) {
+      setNameError("Iltimos, ismingizni kiriting.");
+      return;
+    }
+
+    const normalizedPhone = normalizeUzbekPhone(formData.phone);
+    if (!normalizedPhone) {
+      setPhoneError(`Raqamni +998 formatida kiriting (masalan: ${siteConfig.phoneDisplay}).`);
+      return;
+    }
+
     setIsSubmitting(true);
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    try {
+      const response = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: trimmedName,
+          phone: normalizedPhone,
+          message: formData.message.trim(),
+          honeypot: formData.honeypot,
+          pageUrl: typeof window !== "undefined" ? window.location.href : "",
+        }),
+      });
 
-    toast({
-      title: "Xabar yuborildi!",
-      description: "24 soat ichida siz bilan bog‘lanamiz.",
-    });
+      const data: { ok?: boolean; error?: string } = await response.json().catch(() => ({}));
 
-    setFormData({ name: "", email: "", phone: "", message: "" });
-    setIsSubmitting(false);
+      if (!response.ok || !data.ok) {
+        toast({
+          variant: "destructive",
+          title: "So‘rov yuborilmadi",
+          description: `Iltimos, qo‘ng‘iroq qiling: ${siteConfig.phoneDisplay}`,
+        });
+        return;
+      }
+
+      toast({
+        title: "So‘rovingiz qabul qilindi!",
+        description: "Mutaxassisimiz tez orada siz bilan bog‘lanadi.",
+      });
+
+      setFormData({ name: "", phone: "", message: "", honeypot: "" });
+    } catch {
+      toast({
+        variant: "destructive",
+        title: "Tarmoq xatoligi",
+        description: `Iltimos, qo‘ng‘iroq qiling: ${siteConfig.phoneDisplay}`,
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
-  };
-
-  const contactInfo = [
-    { icon: Phone, title: "Telefon", value: "(123) 456-7890", href: "tel:+1234567890" },
-    { icon: Mail, title: "Elektron pochta", value: "info@pestguardpro.com", href: "mailto:info@pestguardpro.com" },
-    { icon: MapPin, title: "Manzil", value: "Pest Control ko‘chasi, 123, shahar, viloyat, 12345", href: "#" },
-    { icon: Clock, title: "Ish vaqti", value: "Du–Shan: 08:00–20:00, Yak: faqat shoshilinch xizmat", href: "#" },
-  ];
 
   return (
-    <section id="contact" className="section-padding">
-      <div className="container-custom mx-auto px-6 sm:px-8">
+    <section id="contact" className="section-padding bg-surface">
+      <div className="container-custom mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-block text-primary font-semibold mb-4">Biz bilan bog‘laning</span>
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
-            Bepul tekshiruvga buyurtma bering
+        <div className="max-w-2xl mb-10 sm:mb-12">
+          <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight mb-3">
+            Bepul maslahat va buyurtma
           </h2>
-          <p className="text-muted-foreground text-lg">
-            Hududingizni zararkunandalardan tozalashga tayyormisiz? Bepul maslahat va sizga mos ishlov berish rejasi uchun bugunoq biz bilan bog‘laning.
+          <p className="text-muted-foreground text-base">
+            Raqamingizni qoldiring yoki to‘g‘ridan-to‘g‘ri qo‘ng‘iroq qiling — mutaxassisimiz tezda
+            bog‘lanadi.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {/* Aloqa Info */}
-          <div>
-            <div className="bg-primary rounded-2xl p-6 sm:p-8 text-primary-foreground mb-8">
-              <h3 className="font-serif text-2xl font-bold mb-6">Aloqa ma’lumotlari</h3>
-              <div className="space-y-6">
-                {contactInfo.map((item, index) => (
-                  <a
-                    key={index}
-                    href={item.href}
-                    className="flex items-start gap-4 group"
-                  >
-                    <div className="w-12 h-12 rounded-xl bg-primary-foreground/10 flex items-center justify-center flex-shrink-0 group-hover:bg-secondary group-hover:text-secondary-foreground transition-colors">
-                      <item.icon className="w-6 h-6" />
-                    </div>
-                    <div className="min-w-0 break-words">
-                      <p className="text-primary-foreground/70 text-sm">{item.title}</p>
-                      <p className="font-medium">{item.value}</p>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <div className="bg-accent rounded-2xl p-6">
-              <h4 className="font-serif text-lg font-bold text-foreground mb-2">
-                🚨 Shoshilinch yordam xizmati
-              </h4>
-              <p className="text-muted-foreground text-sm">
-                Zararkunandalar bilan bog‘liq shoshilinch muammomi? Tezkor vaziyatlar uchun 24/7 xizmat ko‘rsatamiz. 
-                Darhol ushbu raqamga qo‘ng‘iroq qiling: <a href="tel:+1234567890" className="text-primary font-semibold">(123) 456-7890</a>
-              </p>
-            </div>
-          </div>
-
-          {/* Aloqa Form */}
-          <div className="bg-card rounded-2xl p-6 sm:p-8 border border-border card-elevated">
-            <h3 className="font-serif text-2xl font-bold text-foreground mb-6">Bizga xabar yozing</h3>
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-                    Ism va familiya *
-                  </label>
-                  <Input
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Ism va familiyangiz"
-                    required
-                    className="h-12"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
-                    Telefon raqami
-                  </label>
-                  <Input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    placeholder="(123) 456-7890"
-                    className="h-12"
-                  />
-                </div>
+        <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* Contact Form */}
+          <div className="lg:col-span-7 bg-card rounded-2xl p-6 sm:p-8 border border-border shadow-sm">
+            <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              {/* Hidden honeypot field for spam bots */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="contact-honeypot">Kompaniya</label>
+                <input
+                  id="contact-honeypot"
+                  name="honeypot"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.honeypot}
+                  onChange={handleChange}
+                />
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-                  Elektron pochta *
+                <label htmlFor="contact-name" className="block text-sm font-semibold text-foreground mb-2">
+                  Ism <span className="text-destructive">*</span>
                 </label>
                 <Input
-                  id="email"
-                  name="email"
-                  type="email"
-                  value={formData.email}
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  maxLength={LEAD_LIMITS.nameMax}
+                  value={formData.name}
                   onChange={handleChange}
-                  placeholder="ism@example.com"
+                  placeholder="Ismingizni kiriting"
                   required
-                  className="h-12"
+                  aria-invalid={Boolean(nameError)}
+                  className="h-12 rounded-xl"
                 />
+                {nameError && (
+                  <p role="alert" className="mt-1.5 text-xs font-medium text-destructive">
+                    {nameError}
+                  </p>
+                )}
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
-                  Xabar *
+                <label htmlFor="contact-phone" className="block text-sm font-semibold text-foreground mb-2">
+                  Telefon <span className="text-destructive">*</span>
+                </label>
+                <div className="relative">
+                  <Phone className="w-4 h-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Input
+                    id="contact-phone"
+                    name="phone"
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    maxLength={LEAD_LIMITS.phoneMax}
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder={siteConfig.phoneDisplay}
+                    required
+                    aria-invalid={Boolean(phoneError)}
+                    className="h-12 pl-10 rounded-xl"
+                  />
+                </div>
+                {phoneError && (
+                  <p role="alert" className="mt-1.5 text-xs font-medium text-destructive">
+                    {phoneError}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label htmlFor="contact-message" className="block text-sm font-semibold text-foreground mb-2">
+                  Savolingiz <span className="text-muted-foreground font-normal">(ixtiyoriy)</span>
                 </label>
                 <Textarea
-                  id="message"
+                  id="contact-message"
                   name="message"
+                  maxLength={LEAD_LIMITS.messageMax}
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Zararkunandalar bilan bog‘liq muammoingizni yozing yoki savol bering..."
-                  required
-                  className="min-h-[150px] resize-none"
+                  placeholder="Xona maydoni yoki qaysi zararkunanda bezovta qilayotganini yozing"
+                  className="min-h-[120px] rounded-xl resize-none"
                 />
               </div>
 
-              <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
+              <Button
+                type="submit"
+                variant="hero"
+                size="lg"
+                disabled={isSubmitting}
+                className="w-full h-12 rounded-xl font-bold text-sm sm:text-base"
+              >
                 {isSubmitting ? (
-                  "Yuborilmoqda..."
-                ) : (
                   <>
-                    <Send className="w-5 h-5 mr-2" />
-                    Xabar yuborish
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    Yuborilmoqda...
                   </>
+                ) : (
+                  "So‘rov yuborish"
                 )}
               </Button>
-
-              <p className="text-center text-muted-foreground text-sm">
-                Xabar yuborish orqali foydalanish shartlari va maxfiylik siyosatiga rozilik bildirasiz.
-              </p>
             </form>
+          </div>
+
+          {/* Contact Info Card */}
+          <div className="lg:col-span-5 bg-card rounded-2xl p-6 sm:p-8 border border-border shadow-sm">
+            <h3 className="font-heading text-xl font-bold text-foreground mb-2">
+              Aloqa ma’lumotlari
+            </h3>
+            <p className="text-sm text-muted-foreground mb-6">
+              Tezkor javob olish uchun qo‘ng‘iroq qiling yoki Telegram orqali yozing.
+            </p>
+
+            <div className="space-y-3.5">
+              <a
+                href={siteConfig.telHref}
+                className="flex items-center gap-3.5 p-4 rounded-xl bg-surface border border-border hover:border-primary/40 transition-colors group"
+              >
+                <div className="w-10 h-10 rounded-xl bg-accent text-primary flex items-center justify-center shrink-0">
+                  <Phone className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs text-muted-foreground">Telefon raqam</p>
+                  <p className="font-heading font-bold text-sm sm:text-base text-foreground group-hover:text-primary transition-colors">
+                    {siteConfig.phoneDisplay}
+                  </p>
+                </div>
+              </a>
+
+              <a
+                href={siteConfig.telegramHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3.5 p-4 rounded-xl bg-surface border border-border hover:border-primary/40 transition-colors group"
+              >
+                <div className="w-10 h-10 rounded-xl bg-accent text-primary flex items-center justify-center shrink-0">
+                  <Send className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs text-muted-foreground">Telegram</p>
+                  <p className="font-heading font-bold text-sm sm:text-base text-foreground group-hover:text-primary transition-colors">
+                    Telegramda yozish
+                  </p>
+                </div>
+              </a>
+
+              <div className="flex items-center gap-3.5 p-4 rounded-xl bg-surface border border-border">
+                <div className="w-10 h-10 rounded-xl bg-accent text-primary flex items-center justify-center shrink-0">
+                  <MapPin className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs text-muted-foreground">Xizmat hududi</p>
+                  <p className="font-medium text-sm sm:text-base text-foreground">
+                    {siteConfig.serviceArea}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3.5 p-4 rounded-xl bg-surface border border-border">
+                <div className="w-10 h-10 rounded-xl bg-accent text-primary flex items-center justify-center shrink-0">
+                  <Clock className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs text-muted-foreground">Ish vaqti</p>
+                  <p className="font-medium text-sm sm:text-base text-foreground">
+                    {siteConfig.workingHours}
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
