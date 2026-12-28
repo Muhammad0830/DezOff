@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 
@@ -64,7 +66,11 @@ export default function RootLayout({
     >
       <body className="font-sans antialiased">
         <Providers>
-          {children}
+          <div className="min-h-screen bg-background">
+            <Navbar />
+            {children}
+            <Footer />
+          </div>
           <Toaster />
           <Sonner />
         </Providers>

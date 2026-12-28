@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pests } from "@/data/pests";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, AlertTriangle, Search, Shield, Syringe, Phone } from "lucide-react";
 
@@ -42,9 +40,7 @@ export default async function PestDetailPage({ params }: PestDetailPageProps) {
   const otherPests = pests.filter((p) => p.id !== id).slice(0, 4);
 
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-
+    <main>
       {/* Hero */}
       <section className="gradient-hero pt-32 pb-20">
         <div className="container-custom mx-auto px-6 sm:px-8">
@@ -209,8 +205,6 @@ export default async function PestDetailPage({ params }: PestDetailPageProps) {
           </div>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </main>
   );
 }
