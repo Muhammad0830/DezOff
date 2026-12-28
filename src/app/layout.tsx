@@ -1,55 +1,66 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
+import { siteConfig } from "@/data/site";
 
 const inter = Inter({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-inter",
+  display: "swap",
 });
 
-const playfair = Playfair_Display({
+const manrope = Manrope({
   subsets: ["latin", "latin-ext"],
-  weight: ["600", "700"],
-  variable: "--font-playfair",
+  variable: "--font-manrope",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: "PestGuardPro — Professional dezinfeksiya xizmatlari",
-    template: "%s | PestGuardPro",
+    default: `${siteConfig.name} — Dezinfeksiya xizmati Toshkentda`,
+    template: `%s | ${siteConfig.name}`,
   },
   description:
-    "Uylar va korxonalar uchun professional dezinfeksiya xizmatlari. Pashsha, chivin, kemiruvchi, chayon va boshqa zararkunandalarga qarshi kurash. 5+ yillik tajriba, 24/7 xizmat.",
+    "Toshkentda uy, hovli va ofislar uchun professional dezinfeksiya xizmati. Pashsha, chivin, sichqon, chayon, qandala va suvaraklarga qarshi xavfsiz ishlov berish.",
   keywords: [
-    "dezinfeksiya",
+    "dezinfeksiya Toshkent",
     "dezinseksiya",
     "zararkunandalarga qarshi kurash",
     "pashsha",
     "chivin",
-    "kemiruvchi",
+    "sichqon",
     "chayon",
     "qandala",
+    "suvarak",
   ],
-  authors: [{ name: "PestGuardPro" }],
+  authors: [{ name: siteConfig.name }],
   openGraph: {
-    title: "PestGuardPro — Zararkunandalarga qarshi xizmatlar",
+    title: `${siteConfig.name} — Dezinfeksiya xizmati Toshkentda`,
     description:
-      "Professional dezinfeksiya va zararkunandalarga qarshi xizmatlar. 5+ yillik tajriba, 24/7 tezkor yordam.",
+      "Toshkent shahrida uylar va ofislar uchun dezinfeksiya xizmati. Hidsiz vositalar, shaffof narxlar, 24/7 aloqa.",
     locale: "uz_UZ",
     type: "website",
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} — ${siteConfig.tagline}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PestGuardPro — Zararkunandalarga qarshi xizmatlar",
-  },
-  icons: {
-    icon: "/favicon.ico",
+    title: `${siteConfig.name} — Dezinfeksiya xizmati Toshkentda`,
+    description:
+      "Toshkentda uy va ofislar uchun dezinfeksiya va zararkunandalarga qarshi kurash xizmati.",
+    images: [siteConfig.ogImage],
   },
 };
 
@@ -62,7 +73,7 @@ export default function RootLayout({
     <html
       lang="uz"
       suppressHydrationWarning
-      className={`${inter.variable} ${playfair.variable}`}
+      className={`${inter.variable} ${manrope.variable}`}
     >
       <body className="font-sans antialiased">
         <Providers>
