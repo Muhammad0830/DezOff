@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import StickyMobileBar from "@/components/StickyMobileBar";
 import { Toaster } from "@/components/ui/toaster";
 import { localBusinessJsonLd, siteMetadata } from "@/lib/seo";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   subsets: ["latin", "latin-ext"],
@@ -37,6 +38,7 @@ export default function RootLayout({
           {children}
           <Footer />
           <StickyMobileBar />
+          <Analytics />
         </div>
         <Toaster />
       </body>
