@@ -38,7 +38,7 @@ const HowItWorksSection = () => {
           {steps.map((item) => (
             <div
               key={item.step}
-              className="bg-card rounded-2xl p-6 border border-border card-elevated"
+              className="bg-card rounded-2xl p-6 border border-border shadow-sm"
             >
               <div className="flex items-center justify-between gap-3 mb-5">
                 <div className="w-11 h-11 rounded-xl bg-accent text-primary flex items-center justify-center shrink-0">

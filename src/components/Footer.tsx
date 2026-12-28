@@ -4,7 +4,7 @@ import { siteConfig } from "@/data/site";
 
 const Footer = () => {
   return (
-    <footer className="bg-background border-t border-border pt-8 pb-24 md:py-8">
+    <footer className="bg-background border-t border-border pt-8 pb-24 lg:py-8">
       <div className="container-custom mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <BrandLogo size="sm" showTagline />

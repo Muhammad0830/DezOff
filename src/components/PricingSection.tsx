@@ -17,10 +17,10 @@ const PricingSection = () => {
           {siteConfig.pricingPlans.map((plan) => (
             <div
               key={plan.id}
-              className={`relative flex flex-col justify-between rounded-2xl p-6 sm:p-7 bg-card transition-all duration-200 ${
+              className={`relative flex flex-col justify-between rounded-2xl p-6 sm:p-7 bg-card ${
                 plan.highlighted
-                  ? "border-2 border-primary shadow-lg"
-                  : "border border-border card-elevated"
+                  ? "border-2 border-primary shadow-md"
+                  : "border border-border shadow-sm"
               }`}
             >
               <div>
@@ -39,11 +39,11 @@ const PricingSection = () => {
                   {plan.description}
                 </p>
 
-                <div className="mb-6 pb-6 border-b border-border">
-                  <span className="font-heading text-3xl sm:text-4xl font-extrabold text-primary tracking-tight">
+                <div className="mb-6 pb-6 border-b border-border flex items-baseline gap-1.5 whitespace-nowrap">
+                  <span className="font-heading text-2xl sm:text-[1.65rem] xl:text-[1.75rem] font-extrabold text-primary tracking-tight">
                     {formatSom(plan.priceSom)}
                   </span>
-                  <span className="text-sm text-muted-foreground font-medium ml-1.5">
+                  <span className="text-sm text-muted-foreground font-medium shrink-0">
                     {plan.unit}
                   </span>
                 </div>

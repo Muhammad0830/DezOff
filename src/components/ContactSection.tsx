@@ -11,7 +11,7 @@ const ContactSection = () => {
           description="Raqamingizni qoldiring yoki to‘g‘ridan-to‘g‘ri qo‘ng‘iroq qiling — mutaxassisimiz tezda bog‘lanadi."
         />
 
-        <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           <ContactForm />
           <ContactInfoCard />
         </div>
