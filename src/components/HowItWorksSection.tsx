@@ -1,4 +1,5 @@
 import { PhoneCall, ClipboardCheck, SprayCan } from "lucide-react";
+import { SectionHeader } from "@/components/common/SectionHeader";
 
 const steps = [
   {
@@ -28,14 +29,10 @@ const HowItWorksSection = () => {
   return (
     <section id="process" className="section-padding bg-surface">
       <div className="container-custom mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-10 sm:mb-12">
-          <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight mb-3">
-            Ish jarayoni qanday kechadi
-          </h2>
-          <p className="text-muted-foreground text-base">
-            Ortiqcha kutishsiz, uchta oddiy bosqichda xonadoningizni tartibga keltiramiz.
-          </p>
-        </div>
+        <SectionHeader
+          title="Ish jarayoni qanday kechadi"
+          description="Ortiqcha kutishsiz, uchta oddiy bosqichda xonadoningizni tartibga keltiramiz."
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {steps.map((item) => (

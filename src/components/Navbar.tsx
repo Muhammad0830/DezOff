@@ -2,16 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, X, Phone, ShieldCheck, Send } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BrandLogo } from "@/components/common/BrandLogo";
+import { ContactButtons } from "@/components/common/ContactButtons";
 import { siteConfig } from "@/data/site";
-
-const navLinks = [
-  { name: "Xizmatlar", href: "/#services" },
-  { name: "Narxlar", href: "/#pricing" },
-  { name: "Savollar", href: "/#faq" },
-  { name: "Aloqa", href: "/#contact" },
-];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -20,19 +15,10 @@ const Navbar = () => {
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
       <nav aria-label="Asosiy navigatsiya" className="container-custom mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4 h-16 md:h-20">
-          {/* Brand */}
-          <Link href="/" className="flex shrink-0 items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow-sm">
-              <ShieldCheck className="w-5 h-5 text-primary-foreground" />
-            </div>
-            <span className="font-heading font-extrabold text-xl tracking-tight text-foreground">
-              {siteConfig.name}
-            </span>
-          </Link>
+          <BrandLogo />
 
-          {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-7">
-            {navLinks.map((link) => (
+            {siteConfig.navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
@@ -43,7 +29,6 @@ const Navbar = () => {
             ))}
           </div>
 
-          {/* Desktop Right CTA */}
           <div className="hidden lg:flex items-center gap-4">
             <a
               href={siteConfig.telHref}
@@ -57,7 +42,6 @@ const Navbar = () => {
             </Button>
           </div>
 
-          {/* Mobile Menu Toggle */}
           <button
             type="button"
             aria-label={isOpen ? "Menyuni yopish" : "Menyuni ochish"}
@@ -69,11 +53,10 @@ const Navbar = () => {
           </button>
         </div>
 
-        {/* Mobile Navigation */}
         {isOpen && (
           <div className="lg:hidden py-4 border-t border-border bg-background animate-fade-in">
             <div className="space-y-1">
-              {navLinks.map((link) => (
+              {siteConfig.navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
@@ -92,25 +75,13 @@ const Navbar = () => {
                 <Phone className="w-4 h-4 text-primary" />
                 <span>{siteConfig.phoneDisplay}</span>
               </a>
-              <div className="grid grid-cols-2 gap-2.5 pt-1">
-                <Button variant="hero" size="sm" className="w-full rounded-xl font-semibold" asChild>
-                  <a href={siteConfig.telHref} onClick={() => setIsOpen(false)}>
-                    <Phone className="w-4 h-4" />
-                    Qo‘ng‘iroq qilish
-                  </a>
-                </Button>
-                <Button variant="outline" size="sm" className="w-full rounded-xl font-semibold" asChild>
-                  <a
-                    href={siteConfig.telegramHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    <Send className="w-4 h-4" />
-                    Telegram
-                  </a>
-                </Button>
-              </div>
+              <ContactButtons
+                size="sm"
+                telegramLabel="Telegram"
+                fullWidth
+                className="grid grid-cols-2 gap-2.5 pt-1"
+                onAction={() => setIsOpen(false)}
+              />
             </div>
           </div>
         )}

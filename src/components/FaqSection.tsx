@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { SectionHeader } from "@/components/common/SectionHeader";
 import { siteConfig } from "@/data/site";
 
 const faqs = [
@@ -38,14 +39,11 @@ const FaqSection = () => {
     <section id="faq" className="section-padding bg-background">
       <div className="container-custom mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto">
-          <div className="mb-10">
-            <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight mb-3">
-              Ko‘p beriladigan savollar
-            </h2>
-            <p className="text-muted-foreground text-base">
-              Xizmat tartibi va xavfsizlik bo‘yicha asosiy ma’lumotlar.
-            </p>
-          </div>
+          <SectionHeader
+            title="Ko‘p beriladigan savollar"
+            description="Xizmat tartibi va xavfsizlik bo‘yicha asosiy ma’lumotlar."
+            className="mb-10"
+          />
 
           <Accordion type="single" collapsible defaultValue="item-0" className="space-y-3">
             {faqs.map((faq, index) => (

@@ -1,4 +1,5 @@
 import { ShieldCheck, Wind, Wallet, Clock } from "lucide-react";
+import { SectionHeader } from "@/components/common/SectionHeader";
 import { siteConfig } from "@/data/site";
 
 const reasons = [
@@ -32,14 +33,10 @@ const AboutSection = () => {
   return (
     <section id="about" className="section-padding bg-surface">
       <div className="container-custom mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-10 sm:mb-12">
-          <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight mb-3">
-            Nega aynan {siteConfig.name}?
-          </h2>
-          <p className="text-muted-foreground text-base">
-            Har bir chaqiruvda tartibli ish, xavfsiz vositalar va ochiq muloqotga tayanamiz.
-          </p>
-        </div>
+        <SectionHeader
+          title={`Nega aynan ${siteConfig.name}?`}
+          description="Har bir chaqiruvda tartibli ish, xavfsiz vositalar va ochiq muloqotga tayanamiz."
+        />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {reasons.map((item) => (

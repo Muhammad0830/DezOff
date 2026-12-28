@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { pests } from "@/data/pests";
 import { PestIcon } from "@/components/PestIcon";
+import { SectionHeader } from "@/components/common/SectionHeader";
 import { Button } from "@/components/ui/button";
 
 const INITIAL_VISIBLE_COUNT = 6;
@@ -17,15 +18,10 @@ const ServicesSection = () => {
   return (
     <section id="services" className="section-padding bg-background">
       <div className="container-custom mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="max-w-2xl mb-10 sm:mb-12">
-          <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight mb-3">
-            Qaysi zararkunandalarga qarshi kurashamiz
-          </h2>
-          <p className="text-muted-foreground text-base">
-            Har bir zararkunanda turi uchun alohida tekshirilgan usul va mos preparat tanlanadi.
-          </p>
-        </div>
+        <SectionHeader
+          title="Qaysi zararkunandalarga qarshi kurashamiz"
+          description="Har bir zararkunanda turi uchun alohida tekshirilgan usul va mos preparat tanlanadi."
+        />
 
         {/* Pest Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

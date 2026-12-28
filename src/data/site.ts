@@ -27,6 +27,12 @@ export const siteConfig = {
   openingHoursSchema: "Mo-Su 00:00-23:59",
   ogImage: "/og-image.jpg",
   heroImage: "/images/hero-technician.jpg",
+  navLinks: [
+    { name: "Xizmatlar", href: "/#services" },
+    { name: "Narxlar", href: "/#pricing" },
+    { name: "Savollar", href: "/#faq" },
+    { name: "Aloqa", href: "/#contact" },
+  ],
   pricingNote:
     "Yakuniy narx xona maydoni va sarflanadigan vosita miqdoriga bog'liq. Mutaxassis kelib baholashi bepul.",
   pricingPlans: [

@@ -1,4 +1,5 @@
 import { CheckCircle2, Phone } from "lucide-react";
+import { SectionHeader } from "@/components/common/SectionHeader";
 import { Button } from "@/components/ui/button";
 import { siteConfig, formatSom } from "@/data/site";
 
@@ -6,15 +7,10 @@ const PricingSection = () => {
   return (
     <section id="pricing" className="section-padding bg-background">
       <div className="container-custom mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="max-w-2xl mb-10 sm:mb-12">
-          <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight mb-3">
-            Shaffof xizmat narxlari
-          </h2>
-          <p className="text-muted-foreground text-base">
-            Narx ishlatiladigan vosita turi va litr miqdoriga qarab oldindan kelishiladi.
-          </p>
-        </div>
+        <SectionHeader
+          title="Shaffof xizmat narxlari"
+          description="Narx ishlatiladigan vosita turi va litr miqdoriga qarab oldindan kelishiladi."
+        />
 
         {/* Pricing Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
