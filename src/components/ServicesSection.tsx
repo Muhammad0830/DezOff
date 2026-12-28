@@ -1,44 +1,84 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
+import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { pests } from "@/data/pests";
-import { ArrowRight } from "lucide-react";
+import { PestIcon } from "@/components/PestIcon";
+import { Button } from "@/components/ui/button";
+
+const INITIAL_VISIBLE_COUNT = 6;
 
 const ServicesSection = () => {
+  const [showAll, setShowAll] = useState(false);
+  const visiblePests = showAll ? pests : pests.slice(0, INITIAL_VISIBLE_COUNT);
+  const remainingCount = pests.length - INITIAL_VISIBLE_COUNT;
+
   return (
-    <section id="services" className="section-padding">
-      <div className="container-custom mx-auto px-6 sm:px-8">
+    <section id="services" className="section-padding bg-background">
+      <div className="container-custom mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-block text-primary font-semibold mb-4">Xizmatlarimiz</span>
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
-            Zararkunandalarga qarshi kompleks yechimlar
+        <div className="max-w-2xl mb-10 sm:mb-12">
+          <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight mb-3">
+            Qaysi zararkunandalarga qarshi kurashamiz
           </h2>
-          <p className="text-muted-foreground text-lg">
-            Uyingiz yoki biznesingizga xavf tug‘diradigan turli zararkunandalarga qarshi kurashamiz. Kurashish usullarimiz haqida bilish uchun kerakli kartani bosing.
+          <p className="text-muted-foreground text-base">
+            Har bir zararkunanda turi uchun alohida tekshirilgan usul va mos preparat tanlanadi.
           </p>
         </div>
 
         {/* Pest Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {pests.map((pest) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {visiblePests.map((pest) => (
             <Link
               key={pest.id}
               href={`/pest/${pest.id}`}
-              className="group bg-card rounded-2xl p-6 card-elevated border border-border hover:border-primary transition-all duration-300"
+              className="group flex flex-col justify-between bg-card rounded-2xl p-6 border border-border card-elevated hover:border-primary/50"
             >
-              <div className="text-5xl mb-4">{pest.icon}</div>
-              <h3 className="font-serif text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-                {pest.name}
-              </h3>
-              <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
-                {pest.shortDescription}
-              </p>
-              <div className="flex items-center gap-2 text-primary font-medium text-sm group-hover:gap-3 transition-all">
+              <div>
+                <div className="flex items-center gap-3.5 mb-4">
+                  <div className="w-11 h-11 rounded-full bg-accent text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                    <PestIcon id={pest.id} className="w-6 h-6" />
+                  </div>
+                  <h3 className="font-heading text-lg font-bold text-foreground group-hover:text-primary transition-colors">
+                    {pest.name}
+                  </h3>
+                </div>
+                <p className="text-muted-foreground text-sm leading-relaxed mb-5 line-clamp-2">
+                  {pest.shortDescription}
+                </p>
+              </div>
+              <div className="inline-flex items-center gap-1.5 text-primary font-semibold text-sm group-hover:gap-2.5 transition-all">
                 <span>Batafsil</span>
                 <ArrowRight className="w-4 h-4" />
               </div>
             </Link>
           ))}
         </div>
+
+        {/* Show More / Less Toggle */}
+        {remainingCount > 0 && (
+          <div className="mt-8 text-center">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="rounded-xl px-6 border border-primary/30 text-primary hover:bg-accent hover:text-primary font-semibold"
+            >
+              {showAll ? (
+                <>
+                  Kamroq ko‘rsatish
+                  <ChevronUp className="w-4 h-4" />
+                </>
+              ) : (
+                <>
+                  Ko‘proq ko‘rish (+{remainingCount})
+                  <ChevronDown className="w-4 h-4" />
+                </>
+              )}
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   );

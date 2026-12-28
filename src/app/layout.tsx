@@ -4,6 +4,7 @@ import "./globals.css";
 import { Providers } from "@/components/Providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import StickyMobileBar from "@/components/StickyMobileBar";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { siteConfig } from "@/data/site";
@@ -81,6 +82,7 @@ export default function RootLayout({
             <Navbar />
             {children}
             <Footer />
+            <StickyMobileBar />
           </div>
           <Toaster />
           <Sonner />

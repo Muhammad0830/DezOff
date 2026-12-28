@@ -1,64 +1,63 @@
-import { Award, Users, Clock, ShieldCheck } from "lucide-react";
+import { ShieldCheck, Wind, Wallet, Clock } from "lucide-react";
+import { siteConfig } from "@/data/site";
 
-const stats = [
-  { icon: Award, value: "5+", label: "Yillik tajriba" },
-  { icon: Users, value: "10,000+", label: "Mamnun mijozlar" },
-  { icon: Clock, value: "24/7", label: "Tezkor yordam" },
-  { icon: ShieldCheck, value: "100%", label: "Mamnunlik kafolati" },
+const reasons = [
+  {
+    icon: ShieldCheck,
+    title: "Sifatli vositalar",
+    description:
+      "Har bir zararkunanda turiga mos, sinalgan va samarali preparatlar qo‘llaniladi.",
+  },
+  {
+    icon: Wind,
+    title: "Hidsiz va dog‘siz",
+    description:
+      "Mebel, gilam va devor qoplamalariga zarar yetkazmaydigan toza purkash usuli.",
+  },
+  {
+    icon: Wallet,
+    title: "Shaffof narx",
+    description:
+      "Ish boshlanishidan oldin aniq litr va narx hisoblab beriladi, yashirin to‘lovlar yo‘q.",
+  },
+  {
+    icon: Clock,
+    title: "24/7 qulay vaqtda kelish",
+    description:
+      "Toshkentning barcha tumanlariga dam olish kunlarisiz, kelishilgan soatda yetib boramiz.",
+  },
 ];
 
 const AboutSection = () => {
   return (
-    <section id="about" className="section-padding bg-muted">
-      <div className="container-custom mx-auto px-6 sm:px-8">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Content */}
-          <div>
-            <span className="inline-block text-primary font-semibold mb-4">Biz haqimizda</span>
-            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
-              2019-yildan beri zararkunandalarga qarshi ishonchli hamkoringiz
-            </h2>
-            <p className="text-muted-foreground text-lg mb-6">
-              PestGuardPro 5 yildan ortiq vaqt davomida uylar va korxonalarni zararkunandalardan himoya qilib kelmoqda. Malakali mutaxassislarimiz hududingizni zararkunandalardan xoli saqlash uchun zamonaviy texnologiyalar va ekologik vositalardan foydalanadi.
-            </p>
-            <p className="text-muted-foreground mb-8">
-              Har bir zararkunanda muammosi o‘ziga xos ekanini tushunamiz. Shuning uchun ehtiyojlaringizga mos ishlov berish rejasini taklif qilamiz. Turar joylardan tortib tijorat obyektlarigacha — xizmatlarimiz turli zararkunandalarga qarshi kurashni qamrab oladi.
-            </p>
+    <section id="about" className="section-padding bg-surface">
+      <div className="container-custom mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mb-10 sm:mb-12">
+          <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight mb-3">
+            Nega aynan {siteConfig.name}?
+          </h2>
+          <p className="text-muted-foreground text-base">
+            Har bir chaqiruvda tartibli ish, xavfsiz vositalar va ochiq muloqotga tayanamiz.
+          </p>
+        </div>
 
-            <div className="space-y-4">
-              {[
-                "Malakali va litsenziyaga ega mutaxassislar",
-                "Ekologik va xavfsiz ishlov berish usullari",
-                "Barcha xizmatlar uchun kafolat",
-                "Bepul tekshiruv va maslahatlar"
-              ].map((item, index) => (
-                <div key={index} className="flex items-center gap-3">
-                  <div className="w-6 h-6 shrink-0 rounded-full bg-primary flex items-center justify-center">
-                    <svg className="w-4 h-4 text-primary-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <span className="text-foreground">{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Stats Grid */}
-          <div className="grid grid-cols-2 gap-4 sm:gap-6">
-            {stats.map((stat, index) => (
-              <div
-                key={index}
-                className="bg-card p-4 sm:p-8 rounded-2xl card-elevated text-center"
-              >
-                <div className="w-14 h-14 mx-auto mb-4 rounded-xl bg-accent flex items-center justify-center">
-                  <stat.icon className="w-7 h-7 text-primary" />
-                </div>
-                <div className="text-3xl md:text-4xl font-bold text-primary mb-2">{stat.value}</div>
-                <p className="text-muted-foreground text-sm">{stat.label}</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {reasons.map((item) => (
+            <div
+              key={item.title}
+              className="bg-card rounded-2xl p-6 border border-border card-elevated"
+            >
+              <div className="w-11 h-11 rounded-xl bg-accent text-primary flex items-center justify-center mb-4">
+                <item.icon className="w-5 h-5" />
               </div>
-            ))}
-          </div>
+              <h3 className="font-heading text-base font-bold text-foreground mb-2">
+                {item.title}
+              </h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                {item.description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

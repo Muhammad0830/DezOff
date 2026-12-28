@@ -61,7 +61,7 @@ export const pests: Pest[] = [
       "Deraza va eshiklarga to‘r o‘rnating",
       "Tasdiqlangan chivin qaytaruvchi vositalardan foydalaning"
     ],
-    treatment: "Chivinlarni hayotining barcha bosqichlarida yo‘qotish uchun EPA tasdiqlagan lichinka va yetuk chivinlarga qarshi vositalardan foydalanamiz, shuningdek ularning yashash sharoitlarini o‘zgartirish bo‘yicha tavsiyalar beramiz."
+    treatment: "Chivinlarni hayotining barcha bosqichlarida yo‘qotish uchun maxsus lichinka va yetuk chivinlarga qarshi vositalardan foydalanamiz, shuningdek ularning yashash sharoitlarini o‘zgartirish bo‘yicha tavsiyalar beramiz."
   },
   {
     id: "mice",
