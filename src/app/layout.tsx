@@ -65,6 +65,20 @@ export const metadata: Metadata = {
   },
 };
 
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: siteConfig.name,
+  url: siteConfig.siteUrl,
+  telephone: siteConfig.phoneE164,
+  image: `${siteConfig.siteUrl}${siteConfig.ogImage}`,
+  areaServed: {
+    "@type": "City",
+    name: siteConfig.serviceArea,
+  },
+  openingHours: siteConfig.openingHoursSchema,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -77,6 +91,10 @@ export default function RootLayout({
       className={`${inter.variable} ${manrope.variable}`}
     >
       <body className="font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        />
         <Providers>
           <div className="min-h-screen bg-background">
             <Navbar />
