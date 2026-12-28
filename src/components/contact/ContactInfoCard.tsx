@@ -3,7 +3,7 @@ import { siteConfig } from "@/data/site";
 
 export function ContactInfoCard() {
   return (
-    <div className="lg:col-span-5 bg-card rounded-2xl p-6 sm:p-8 border border-border shadow-sm">
+    <div className="lg:col-span-5 bg-card rounded-2xl p-6 sm:p-8 border border-border shadow-sm h-full flex flex-col">
       <h3 className="font-heading text-xl font-bold text-foreground mb-2">Aloqa ma’lumotlari</h3>
       <p className="text-sm text-muted-foreground mb-6">
         Tezkor javob olish uchun qo‘ng‘iroq qiling yoki Telegram orqali yozing.

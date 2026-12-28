@@ -24,7 +24,9 @@ const HeroSection = () => {
               zamonaviy, xavfsiz vositalar bilan professional dezinfeksiya qilish xizmati.
             </p>
 
-            <ContactButtons className="mb-8" />
+            <div data-primary-cta="true" className="mb-8">
+              <ContactButtons />
+            </div>
 
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               {trustItems.map((item) => (

@@ -81,10 +81,10 @@ export function ContactForm() {
   };
 
   return (
-    <div className="lg:col-span-7 bg-card rounded-2xl p-6 sm:p-8 border border-border shadow-sm">
-      <form onSubmit={handleSubmit} noValidate className="space-y-5">
-        {/* Hidden honeypot field for spam bots */}
-        <div className="hidden" aria-hidden="true">
+    <div className="lg:col-span-7 bg-card rounded-2xl p-6 sm:p-8 border border-border shadow-sm h-full flex flex-col">
+      <form onSubmit={handleSubmit} noValidate className="flex flex-1 flex-col gap-5">
+        {/* Hidden honeypot field for spam bots (uses HTML hidden so flex gap does not add spacing) */}
+        <div hidden aria-hidden="true">
           <label htmlFor="contact-honeypot">Kompaniya</label>
           <input
             id="contact-honeypot"
@@ -149,7 +149,7 @@ export function ContactForm() {
           )}
         </div>
 
-        <div>
+        <div className="flex-1 flex flex-col">
           <label htmlFor="contact-message" className="block text-sm font-semibold text-foreground mb-2">
             Savolingiz <span className="text-muted-foreground font-normal">(ixtiyoriy)</span>
           </label>
@@ -160,7 +160,7 @@ export function ContactForm() {
             value={formData.message}
             onChange={handleChange}
             placeholder="Xona maydoni yoki qaysi zararkunanda bezovta qilayotganini yozing"
-            className="min-h-[120px] rounded-xl resize-none"
+            className="min-h-[120px] flex-1 rounded-xl resize-none"
           />
         </div>
 
@@ -169,7 +169,7 @@ export function ContactForm() {
           variant="hero"
           size="lg"
           disabled={isSubmitting}
-          className="w-full h-12 rounded-xl font-bold text-sm sm:text-base"
+          className="w-full h-12 rounded-xl font-bold text-sm sm:text-base mt-auto"
         >
           {isSubmitting ? (
             <>

@@ -42,7 +42,7 @@ const AboutSection = () => {
           {reasons.map((item) => (
             <div
               key={item.title}
-              className="bg-card rounded-2xl p-6 border border-border card-elevated"
+              className="bg-card rounded-2xl p-6 border border-border shadow-sm"
             >
               <div className="w-11 h-11 rounded-xl bg-accent text-primary flex items-center justify-center mb-4">
                 <item.icon className="w-5 h-5" />
