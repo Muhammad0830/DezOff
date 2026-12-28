@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Shield, Phone, Mail, MapPin, Facebook, Instagram, Twitter } from "lucide-react";
 
 const Footer = () => {
@@ -8,7 +8,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div>
-            <Link to="/" className="flex items-center gap-2 mb-4">
+            <Link href="/" className="flex items-center gap-2 mb-4">
               <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
                 <Shield className="w-6 h-6 text-primary-foreground" />
               </div>
@@ -36,10 +36,10 @@ const Footer = () => {
           <div>
             <h4 className="font-serif font-bold text-lg mb-4">Tezkor havolalar</h4>
             <ul className="space-y-3">
-              <li><a href="/#about" className="text-background/70 hover:text-primary transition-colors">Biz haqimizda</a></li>
-              <li><a href="/#services" className="text-background/70 hover:text-primary transition-colors">Xizmatlarimiz</a></li>
-              <li><a href="/#pricing" className="text-background/70 hover:text-primary transition-colors">Narxlar</a></li>
-              <li><a href="/#contact" className="text-background/70 hover:text-primary transition-colors">Aloqa</a></li>
+              <li><Link href="/#about" className="text-background/70 hover:text-primary transition-colors">Biz haqimizda</Link></li>
+              <li><Link href="/#services" className="text-background/70 hover:text-primary transition-colors">Xizmatlarimiz</Link></li>
+              <li><Link href="/#pricing" className="text-background/70 hover:text-primary transition-colors">Narxlar</Link></li>
+              <li><Link href="/#contact" className="text-background/70 hover:text-primary transition-colors">Aloqa</Link></li>
             </ul>
           </div>
 
@@ -47,10 +47,10 @@ const Footer = () => {
           <div>
             <h4 className="font-serif font-bold text-lg mb-4">Xizmatlar</h4>
             <ul className="space-y-3">
-              <li><Link to="/pest/flies" className="text-background/70 hover:text-primary transition-colors">Pashshalarga qarshi kurash</Link></li>
-              <li><Link to="/pest/mosquitoes" className="text-background/70 hover:text-primary transition-colors">Chivinlarga qarshi kurash</Link></li>
-              <li><Link to="/pest/mice" className="text-background/70 hover:text-primary transition-colors">Kemiruvchilarga qarshi kurash</Link></li>
-              <li><Link to="/pest/scorpions" className="text-background/70 hover:text-primary transition-colors">Chayonlarga qarshi kurash</Link></li>
+              <li><Link href="/pest/flies" className="text-background/70 hover:text-primary transition-colors">Pashshalarga qarshi kurash</Link></li>
+              <li><Link href="/pest/mosquitoes" className="text-background/70 hover:text-primary transition-colors">Chivinlarga qarshi kurash</Link></li>
+              <li><Link href="/pest/mice" className="text-background/70 hover:text-primary transition-colors">Kemiruvchilarga qarshi kurash</Link></li>
+              <li><Link href="/pest/scorpions" className="text-background/70 hover:text-primary transition-colors">Chayonlarga qarshi kurash</Link></li>
             </ul>
           </div>
 

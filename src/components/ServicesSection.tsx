@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { pests } from "@/data/pests";
 import { ArrowRight } from "lucide-react";
 
@@ -22,7 +22,7 @@ const ServicesSection = () => {
           {pests.map((pest) => (
             <Link
               key={pest.id}
-              to={`/pest/${pest.id}`}
+              href={`/pest/${pest.id}`}
               className="group bg-card rounded-2xl p-6 card-elevated border border-border hover:border-primary transition-all duration-300"
             >
               <div className="text-5xl mb-4">{pest.icon}</div>

@@ -1,5 +1,7 @@
+"use client";
+
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Menu, X, Phone, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -19,7 +21,7 @@ const Navbar = () => {
       <div className="container-custom mx-auto px-6 sm:px-8">
         <div className="flex items-center justify-between gap-6 h-16 md:h-20">
           {/* Logo */}
-          <Link to="/" className="flex shrink-0 items-center gap-2">
+          <Link href="/" className="flex shrink-0 items-center gap-2">
             <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
               <Shield className="w-6 h-6 text-primary-foreground" />
             </div>
@@ -31,13 +33,13 @@ const Navbar = () => {
           {/* Desktop Navigation */}
           <div className="hidden xl:flex items-center gap-6">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
                 href={link.href}
                 className="text-muted-foreground hover:text-primary transition-colors whitespace-nowrap text-sm font-medium"
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
           </div>
 
@@ -48,7 +50,7 @@ const Navbar = () => {
               <span>(123) 456-7890</span>
             </a>
             <Button asChild>
-              <a href="/#contact">Bepul narx hisoblash</a>
+              <Link href="/#contact">Bepul narx hisoblash</Link>
             </Button>
           </div>
 
@@ -66,14 +68,14 @@ const Navbar = () => {
         {isOpen && (
           <div className="xl:hidden py-4 border-t border-border animate-fade-in">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
                 className="block py-3 text-muted-foreground hover:text-primary transition-colors whitespace-nowrap text-sm font-medium"
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
             <div className="pt-4 space-y-3">
               <a href="tel:+1234567890" className="flex items-center gap-2 text-primary font-semibold">
@@ -81,7 +83,9 @@ const Navbar = () => {
                 <span>(123) 456-7890</span>
               </a>
               <Button className="w-full" asChild>
-                <a href="/#contact">Bepul narx hisoblash</a>
+                <Link href="/#contact" onClick={() => setIsOpen(false)}>
+                  Bepul narx hisoblash
+                </Link>
               </Button>
             </div>
           </div>

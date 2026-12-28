@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
-
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -41,7 +39,7 @@
     --card-shadow: 0 4px 24px -4px hsl(160 20% 10% / 0.08);
     --card-shadow-hover: 0 12px 32px -8px hsl(160 20% 10% / 0.15);
     --glow-primary: 0 0 40px hsl(158 64% 32% / 0.2);
-    
+
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
@@ -99,16 +97,18 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-inter), "Inter", sans-serif;
   }
 
   section[id] {
     scroll-margin-top: 7rem;
   }
 
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     overflow-wrap: break-word;
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-playfair), "Playfair Display", serif;
   }
 }
 

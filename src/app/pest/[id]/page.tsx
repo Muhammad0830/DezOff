@@ -1,28 +1,42 @@
-import { useParams, Link } from "react-router-dom";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 import { pests } from "@/data/pests";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, AlertTriangle, Search, Shield, Syringe, Phone } from "lucide-react";
 
-const PestDetail = () => {
-  const { id } = useParams<{ id: string }>();
+interface PestDetailPageProps {
+  params: Promise<{ id: string }>;
+}
+
+export async function generateStaticParams() {
+  return pests.map((pest) => ({ id: pest.id }));
+}
+
+export async function generateMetadata({ params }: PestDetailPageProps): Promise<Metadata> {
+  const { id } = await params;
   const pest = pests.find((p) => p.id === id);
 
   if (!pest) {
-    return (
-      <div className="min-h-screen bg-background">
-        <Navbar />
-        <div className="container-custom mx-auto px-6 sm:px-8 py-32 text-center">
-          <h1 className="font-serif text-4xl font-bold text-foreground mb-4">Zararkunanda topilmadi</h1>
-          <p className="text-muted-foreground mb-8">Siz izlayotgan zararkunanda haqida ma’lumot mavjud emas.</p>
-          <Button asChild>
-            <Link to="/">Bosh sahifaga qaytish</Link>
-          </Button>
-        </div>
-        <Footer />
-      </div>
-    );
+    return {
+      title: "Zararkunanda topilmadi",
+    };
+  }
+
+  return {
+    title: `${pest.name} — qarshi kurash`,
+    description: pest.shortDescription,
+  };
+}
+
+export default async function PestDetailPage({ params }: PestDetailPageProps) {
+  const { id } = await params;
+  const pest = pests.find((p) => p.id === id);
+
+  if (!pest) {
+    notFound();
   }
 
   const otherPests = pests.filter((p) => p.id !== id).slice(0, 4);
@@ -30,18 +44,18 @@ const PestDetail = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      
+
       {/* Hero */}
       <section className="gradient-hero pt-32 pb-20">
         <div className="container-custom mx-auto px-6 sm:px-8">
-          <Link 
-            to="/#services" 
+          <Link
+            href="/#services"
             className="inline-flex items-center gap-2 text-primary-foreground/80 hover:text-primary-foreground mb-8 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Xizmatlarga qaytish
           </Link>
-          
+
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
             <span className="text-7xl">{pest.icon}</span>
             <div>
@@ -74,7 +88,9 @@ const PestDetail = () => {
                   <div className="w-12 h-12 shrink-0 rounded-xl bg-destructive/10 flex items-center justify-center">
                     <AlertTriangle className="w-6 h-6 text-destructive" />
                   </div>
-                  <h2 className="font-serif text-2xl font-bold text-foreground">Salomatlik va xavfsizlikka tahdidlar</h2>
+                  <h2 className="font-serif text-2xl font-bold text-foreground">
+                    Salomatlik va xavfsizlikka tahdidlar
+                  </h2>
                 </div>
                 <ul className="grid sm:grid-cols-2 gap-4">
                   {pest.dangers.map((danger, index) => (
@@ -92,7 +108,9 @@ const PestDetail = () => {
                   <div className="w-12 h-12 shrink-0 rounded-xl bg-accent flex items-center justify-center">
                     <Search className="w-6 h-6 text-primary" />
                   </div>
-                  <h2 className="font-serif text-2xl font-bold text-foreground">Zararkunandalar mavjudligi belgilari</h2>
+                  <h2 className="font-serif text-2xl font-bold text-foreground">
+                    Zararkunandalar mavjudligi belgilari
+                  </h2>
                 </div>
                 <ul className="grid sm:grid-cols-2 gap-4">
                   {pest.signs.map((sign, index) => (
@@ -112,12 +130,19 @@ const PestDetail = () => {
                   <div className="w-12 h-12 shrink-0 rounded-xl bg-accent flex items-center justify-center">
                     <Shield className="w-6 h-6 text-primary" />
                   </div>
-                  <h2 className="font-serif text-2xl font-bold text-foreground">Oldini olish bo‘yicha tavsiyalar</h2>
+                  <h2 className="font-serif text-2xl font-bold text-foreground">
+                    Oldini olish bo‘yicha tavsiyalar
+                  </h2>
                 </div>
                 <ul className="space-y-3">
                   {pest.prevention.map((tip, index) => (
                     <li key={index} className="flex items-center gap-3">
-                      <svg className="w-5 h-5 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg
+                        className="w-5 h-5 text-primary flex-shrink-0"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                       </svg>
                       <span className="text-foreground">{tip}</span>
@@ -147,7 +172,7 @@ const PestDetail = () => {
                   Malakali mutaxassislarimizdan bepul tekshiruv va sizga mos ishlov berish rejasini oling.
                 </p>
                 <Button variant="hero" size="lg" className="w-full mb-4" asChild>
-                  <a href="/#contact">Bepul narx hisoblash</a>
+                  <Link href="/#contact">Bepul narx hisoblash</Link>
                 </Button>
                 <Button variant="heroOutline" size="lg" className="w-full" asChild>
                   <a href="tel:+1234567890" className="flex items-center justify-center gap-2">
@@ -159,12 +184,14 @@ const PestDetail = () => {
 
               {/* Other Pests */}
               <div>
-                <h3 className="font-serif text-xl font-bold text-foreground mb-4">Boshqa zararkunandalarga qarshi xizmatlar</h3>
+                <h3 className="font-serif text-xl font-bold text-foreground mb-4">
+                  Boshqa zararkunandalarga qarshi xizmatlar
+                </h3>
                 <div className="space-y-3">
                   {otherPests.map((p) => (
                     <Link
                       key={p.id}
-                      to={`/pest/${p.id}`}
+                      href={`/pest/${p.id}`}
                       className="flex items-center gap-4 p-4 bg-card rounded-xl border border-border hover:border-primary transition-colors group"
                     >
                       <span className="text-3xl">{p.icon}</span>
@@ -186,6 +213,4 @@ const PestDetail = () => {
       <Footer />
     </div>
   );
-};
-
-export default PestDetail;
+}

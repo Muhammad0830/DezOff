@@ -6,7 +6,7 @@ import PricingSection from "@/components/PricingSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
-const Index = () => {
+export default function HomePage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -20,6 +20,4 @@ const Index = () => {
       <Footer />
     </div>
   );
-};
-
-export default Index;
+}
